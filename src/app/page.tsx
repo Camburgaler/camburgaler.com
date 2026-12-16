@@ -49,33 +49,43 @@ export default function Home() {
     >({});
 
     useEffect(() => {
-        async function get() {
-            const data = await fetchLanguageColors();
-            setLanguageColors(data);
-        }
+        async function fetchAll() {
+            const [colors, results] = await Promise.all([
+                fetchLanguageColors(),
+                Promise.all(
+                    GITHUB_REPOS.map(async (repo) => {
+                        try {
+                            const [meta, langs] = await Promise.all([
+                                fetchMetadata(repo),
+                                fetchLanguages(repo),
+                            ]);
+                            return { repo, meta, langs };
+                        } catch (e) {
+                            console.error(
+                                `Failed to fetch data for ${repo}:`,
+                                e,
+                            );
+                            return null;
+                        }
+                    }),
+                ),
+            ]);
 
-        get();
-    }, []);
+            setLanguageColors(colors);
 
-    useEffect(() => {
-        async function fetchGithubData() {
             const metadata: Record<string, GithubMetadata> = {};
             const languages: Record<string, Record<string, number>> = {};
-
-            for (const repo of GITHUB_REPOS) {
-                try {
-                    metadata[repo] = await fetchMetadata(repo);
-                    languages[repo] = await fetchLanguages(repo);
-                } catch (e) {
-                    console.error(`Failed to fetch data for ${repo}:`, e);
+            for (const result of results) {
+                if (result) {
+                    metadata[result.repo] = result.meta;
+                    languages[result.repo] = result.langs;
                 }
             }
-
             setMetadata(metadata);
             setRepoLanguages(languages);
         }
 
-        fetchGithubData();
+        fetchAll();
     }, []);
 
     return (
@@ -141,7 +151,7 @@ export default function Home() {
                         simulates sending the individual bytes over a network by
                         sending the bytes across 3 unique processes, sending
                         confirmation of receipt messages, and printing the
-                        message once all bites have been transmitted.
+                        message once all bytes have been transmitted.
                     </p>
                 </section>
             </main>
