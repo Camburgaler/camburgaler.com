@@ -1,6 +1,6 @@
 {
     "name": "camburgaler.com",
-    "version": "3.4.2",
+    "version": "3.5.0",
     "private": true,
     "scripts": {
         "upgrade": "rm -rf node_modules package-lock.json && npm install",
