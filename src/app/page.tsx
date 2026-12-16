@@ -61,18 +61,24 @@ export default async function Home() {
                         work on personal coding projects, play video games, and
                         play Tabletop Roleplaying Games (e.g. Dungeons &
                         Dragons). I learn best through examples and hands-on
-                        experience. If you&apos;d like to chat, please email me.
+                        experience. If you&apos;d like to chat, send me a message
+                        via the form below.
                     </p>
-                    <span
+                    <div
+                        className="row"
                         style={{
-                            justifyContent: "center",
-                            display: "flex",
+                            gap: "15px",
+                            alignItems: "center",
+                            flexWrap: "wrap",
                         }}
                     >
-                        <a href="mailto:cameronchrobo@gmail.com">
-                            cameronchrobo@gmail.com
+                        <h2 style={{ padding: 0 }}>Elsewhere:</h2>
+                        <a href="https://github.com/Camburgaler">GitHub</a>
+                        <a href="https://www.linkedin.com/in/cameron-chrobocinski">
+                            LinkedIn
                         </a>
-                    </span>
+                        <ContactForm />
+                    </div>
                     <h2>Projects</h2>
                     {repos.map((r) =>
                         renderRepoElements(
@@ -82,25 +88,6 @@ export default async function Home() {
                             languageColors,
                         ),
                     )}
-                    <h2>Elsewhere</h2>
-                    <ul
-                        style={{
-                            display: "flex",
-                            gap: "15px",
-                            listStyle: "none",
-                            padding: 0,
-                        }}
-                    >
-                        <li>
-                            <a href="https://github.com/Camburgaler">GitHub</a>
-                        </li>
-                        <li>
-                            <a href="https://www.linkedin.com/in/cameron-chrobocinski">
-                                LinkedIn
-                            </a>
-                        </li>
-                    </ul>
-                    <ContactForm />
                 </section>
             </main>
         </div>
