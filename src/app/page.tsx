@@ -91,7 +91,7 @@ export default function Home() {
                         Texas and graduated from Texas A&M University - Corpus
                         Christi with a Bachelor of Science in Computer Science.
                         I currently live in Bryan, Texas. I am {age + " "}years
-                        old. My wife, Mary, and my daughters, Amelia and Briar,
+                        old. My wife, Mary; my daughters, Amelia and Briar; and my son, Dean
                         are my inspiration. My corgi, Gidget, has kept me
                         company since 2019. In my scant free time, I work on
                         personal coding projects, play video games, and play
