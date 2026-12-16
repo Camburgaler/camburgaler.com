@@ -43,7 +43,11 @@ export default function ContactForm() {
 
     if (!open) {
         return (
-            <button type="button" onClick={() => setOpen(true)}>
+            <button
+                type="button"
+                onClick={() => setOpen(true)}
+                style={{ width: "100%" }}
+            >
                 Email me
             </button>
         );

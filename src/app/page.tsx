@@ -64,19 +64,17 @@ export default async function Home() {
                         experience. If you&apos;d like to chat, send me a message
                         via the form below.
                     </p>
-                    <div
-                        className="row"
-                        style={{
-                            gap: "15px",
-                            alignItems: "center",
-                            flexWrap: "wrap",
-                        }}
-                    >
-                        <h2 style={{ padding: 0 }}>Elsewhere:</h2>
-                        <a href="https://github.com/Camburgaler">GitHub</a>
-                        <a href="https://www.linkedin.com/in/cameron-chrobocinski">
-                            LinkedIn
-                        </a>
+                    <div className="column" style={{ gap: "10px" }}>
+                        <div
+                            className="row separate"
+                            style={{ alignItems: "baseline" }}
+                        >
+                            <h2 style={{ padding: 0 }}>Elsewhere:</h2>
+                            <a href="https://github.com/Camburgaler">GitHub</a>
+                            <a href="https://www.linkedin.com/in/cameron-chrobocinski">
+                                LinkedIn
+                            </a>
+                        </div>
                         <ContactForm />
                     </div>
                     <h2>Projects</h2>
