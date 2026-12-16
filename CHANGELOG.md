@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.4.1] - 2026-12-16
+
+### Fixed
+
+- Restricted `/api/[repo]` routes to an allowlist of repos, so the server-side GitHub token can no longer be used to query arbitrary GitHub resources
+- `/api/[repo]` routes now forward GitHub API error statuses instead of failing with a 500
+
+### Changed
+
+- Cached GitHub API responses for one hour to stay within rate limits
+
+### Removed
+
+- Removed `dotenv` (Next.js loads environment variables natively)
+- Removed unused `tmp` and `tmp-promise` dependencies
+
 ## [3.4.0] - 2026-03-22
 
 ### Added

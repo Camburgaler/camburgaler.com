@@ -1,6 +1,3 @@
-import dotenv from "dotenv";
-dotenv.config();
-
 import { REPO_NAME_LATIN_HYPERCUBE_GENERATOR } from "@camburgaler/latin-hypercube-shared";
 import { JSX } from "react";
 import LanguagesDisplay from "./lib/components/LanguagesDisplay";
