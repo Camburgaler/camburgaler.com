@@ -45,6 +45,7 @@ export default function LHC(): JSX.Element {
         displayVersion()
     );
     const [reqSubmitted, setReqSubmitted] = useState<boolean>(false);
+    const [reqError, setReqError] = useState<string | null>(null);
 
     return (
         <div style={{ marginBottom: "30px" }}>
@@ -394,17 +395,27 @@ export default function LHC(): JSX.Element {
                     </article>
                     <button
                         type="submit"
-                        onClick={() => {
+                        onClick={async () => {
                             setReqSubmitted(true);
-                            fetchLhcJson(args).then((data: LhcResponse) => {
+                            setReqError(null);
+                            try {
+                                const data: LhcResponse =
+                                    await fetchLhcJson(args);
                                 setLhcOutput(
                                     data.csv
                                         .split("\n")
                                         .map((x: string) => x.split(","))
                                 );
                                 setLhcVersionDisplay(data.version);
+                            } catch (e) {
+                                setReqError(
+                                    e instanceof Error
+                                        ? e.message
+                                        : "Request failed",
+                                );
+                            } finally {
                                 setReqSubmitted(false);
-                            });
+                            }
                         }}
                     >
                         Submit
@@ -435,6 +446,7 @@ export default function LHC(): JSX.Element {
                     {reqSubmitted && (
                         <p>Request submitted. Awaiting Response...</p>
                     )}
+                    {reqError && <p role="alert">Request failed: {reqError}</p>}
                     {lhcOutput.length > 1 && (
                         <VirtualizedResults rows={lhcOutput} />
                     )}
