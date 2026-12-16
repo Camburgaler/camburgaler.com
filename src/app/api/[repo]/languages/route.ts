@@ -6,12 +6,13 @@ import {
     GITHUB_USERNAME,
 } from "@camburgaler/latin-hypercube-shared";
 
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 
 const GITHUB_METADATA_LANGUAGES_PATH = "/languages";
 const GITHUB_CACHE_SECONDS = 3600;
 
 export async function GET(
+    req: NextRequest,
     { params }: { params: Promise<{ repo: string }> },
 ) {
     const { repo } = await params;
