@@ -12,7 +12,6 @@
     "dependencies": {
         "@camburgaler/latin-hypercube-shared": "^3",
         "@tanstack/react-virtual": "^3",
-        "dotenv": "^16",
         "js-yaml": "^4",
         "next": "16",
         "react": "^19",
@@ -22,8 +21,6 @@
         "remark-html": "^16",
         "remark-parse": "^11",
         "remark-rehype": "^11",
-        "tmp": "^0",
-        "tmp-promise": "^3",
         "unified": "^11"
     },
     "devDependencies": {
