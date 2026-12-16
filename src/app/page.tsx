@@ -81,20 +81,6 @@ export default async function Home() {
                             languageColors,
                         ),
                     )}
-                    <h3>
-                        <a href="https://onlinegdb.com/S1gutYEsv">
-                            Message Transfer Protocol
-                        </a>
-                    </h3>
-                    <p>
-                        This project was made as the final assignment for my
-                        Systems Programming class during my Fall 2020 semester.
-                        It&apos;s a program that accepts a binary message and
-                        simulates sending the individual bytes over a network by
-                        sending the bytes across 3 unique processes, sending
-                        confirmation of receipt messages, and printing the
-                        message once all bytes have been transmitted.
-                    </p>
                 </section>
             </main>
         </div>
