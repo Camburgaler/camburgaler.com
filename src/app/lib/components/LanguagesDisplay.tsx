@@ -4,15 +4,15 @@ import { useState } from "react";
 import { DEFAULT_LANGUAGE_COLOR } from "../constants";
 
 export default function LanguagesDisplay(props: {
-    repoLanguages: Record<string, number>;
+    repoLanguages: Record<string, number> | undefined;
     languageColors: Record<string, string>;
 }) {
     const [hoveredLanguage, setHoveredLanguage] = useState<string | null>(null);
 
-    function renderLanguageSpans() {
+    function renderLanguageSpans(repoLanguages: Record<string, number>) {
         return (
             <div style={{ width: "100%", display: "flex", height: "20px" }}>
-                {Object.entries(props.repoLanguages)
+                {Object.entries(repoLanguages)
                     .sort((a, b) => b[1] - a[1])
                     .map(([lang, count]) => (
                         <div
@@ -21,7 +21,7 @@ export default function LanguagesDisplay(props: {
                                 width: `${
                                     (count /
                                         Object.values(
-                                            props.repoLanguages
+                                            repoLanguages
                                         ).reduce((a, b) => a + b, 0)) *
                                     100
                                 }%`,
@@ -64,6 +64,6 @@ export default function LanguagesDisplay(props: {
     }
 
     return props.repoLanguages
-        ? renderLanguageSpans()
-        : `(languages loading...)`;
+        ? renderLanguageSpans(props.repoLanguages)
+        : `(languages unavailable)`;
 }
