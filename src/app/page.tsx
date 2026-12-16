@@ -5,6 +5,8 @@ import { useEffect, useState } from "react";
 import {
     REPO_NAME_DARK_SOULS_CHAR_SHEET,
     REPO_NAME_HALIGTREE,
+    REPO_NAME_SCHOLAR_UI,
+    REPO_NAME_SCHOLAR_UTILS,
     REPO_NAME_SCOUNDREL,
     REPO_NAME_UNKLAIM,
 } from "./lib/constants";
@@ -22,6 +24,8 @@ const GITHUB_REPOS = [
     REPO_NAME_HALIGTREE,
     REPO_NAME_LATIN_HYPERCUBE_GENERATOR,
     REPO_NAME_UNKLAIM,
+    REPO_NAME_SCHOLAR_UI,
+    REPO_NAME_SCHOLAR_UTILS,
 ];
 
 export default function Home() {
@@ -91,13 +95,13 @@ export default function Home() {
                         Texas and graduated from Texas A&M University - Corpus
                         Christi with a Bachelor of Science in Computer Science.
                         I currently live in Bryan, Texas. I am {age + " "}years
-                        old. My wife, Mary; my daughters, Amelia and Briar; and my son, Dean
-                        are my inspiration. My corgi, Gidget, has kept me
-                        company since 2019. In my scant free time, I work on
-                        personal coding projects, play video games, and play
-                        Tabletop Roleplaying Games (e.g. Dungeons & Dragons). I
-                        learn best through examples and hands-on experience. If
-                        you&apos;d like to chat, please email me.
+                        old. My wife, Mary; my daughters, Amelia and Briar; and
+                        my son, Dean are my inspiration. My corgi, Gidget, has
+                        kept me company since 2019. In my scant free time, I
+                        work on personal coding projects, play video games, and
+                        play Tabletop Roleplaying Games (e.g. Dungeons &
+                        Dragons). I learn best through examples and hands-on
+                        experience. If you&apos;d like to chat, please email me.
                     </p>
                     <span
                         style={{

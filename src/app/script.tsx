@@ -7,6 +7,8 @@ import LanguagesDisplay from "./lib/components/LanguagesDisplay";
 import {
     REPO_NAME_DARK_SOULS_CHAR_SHEET,
     REPO_NAME_HALIGTREE,
+    REPO_NAME_SCHOLAR_UI,
+    REPO_NAME_SCHOLAR_UTILS,
     REPO_NAME_SCOUNDREL,
     REPO_NAME_UNKLAIM,
 } from "./lib/constants";
@@ -17,6 +19,8 @@ const APP_NAME_SCOUNDREL = "Scoundrel";
 const APP_NAME_HALIGTREE = "Haligtree";
 const APP_NAME_LATIN_HYPERCUBE_GENERATOR = "CLI Latin Hypercube Point Sampler";
 const APP_NAME_UNKLAIM = "UNꓘLAIM Official Website";
+const APP_NAME_SCHOLAR_UI = "Scholar";
+const APP_NAME_SCHOLAR_UTILS = "Scholar Utils";
 
 const DESCRIPTION_DARK_SOULS_CHAR_SHEET = (
     <p>
@@ -85,6 +89,26 @@ const DESCRIPTION_UNKLAIM = (
         identity all the time.
     </p>
 );
+const DESCRIPTION_SCHOLAR_UI = (
+    <p>
+        Scholar is a web application that allows users to optimize and plan a
+        character build in Dark Souls II: Scholar of the First Sin. The data is
+        pulled from the Scholar Utils project. It is a one-page character
+        builder, armor optimizer, and weapon finder. This is implemented using
+        Next.JS and TypeScript. React State and Reducers are used to manage the
+        state of the application. The application is styled using Tailwind CSS.
+    </p>
+);
+const DESCRIPTION_SCHOLAR_UTILS = (
+    <p>
+        Scholar Utils is a Go utility that dynamically parses raw game data from
+        Dark Souls II: Scholar of the First Sin and outputs it in a structured
+        JSON format. This allows for easy access to the data for use in other
+        applications, such as the Scholar UI. The functionality is heavily
+        focused on data parsing and manipulation, and so is heavy on data
+        structures and custom parsing logic.
+    </p>
+);
 
 const REPO_NAME_TO_APP_NAME: Map<string, string> = new Map([
     [REPO_NAME_DARK_SOULS_CHAR_SHEET, APP_NAME_DARK_SOULS_CHAR_SHEET],
@@ -92,6 +116,8 @@ const REPO_NAME_TO_APP_NAME: Map<string, string> = new Map([
     [REPO_NAME_HALIGTREE, APP_NAME_HALIGTREE],
     [REPO_NAME_LATIN_HYPERCUBE_GENERATOR, APP_NAME_LATIN_HYPERCUBE_GENERATOR],
     [REPO_NAME_UNKLAIM, APP_NAME_UNKLAIM],
+    [REPO_NAME_SCHOLAR_UI, APP_NAME_SCHOLAR_UI],
+    [REPO_NAME_SCHOLAR_UTILS, APP_NAME_SCHOLAR_UTILS],
 ]);
 const REPO_NAME_TO_DESCRIPTION: Map<string, JSX.Element> = new Map([
     [REPO_NAME_DARK_SOULS_CHAR_SHEET, DESCRIPTION_DARK_SOULS_CHAR_SHEET],
@@ -102,6 +128,8 @@ const REPO_NAME_TO_DESCRIPTION: Map<string, JSX.Element> = new Map([
         DESCRIPTION_LATIN_HYPERCUBE_GENERATOR,
     ],
     [REPO_NAME_UNKLAIM, DESCRIPTION_UNKLAIM],
+    [REPO_NAME_SCHOLAR_UI, DESCRIPTION_SCHOLAR_UI],
+    [REPO_NAME_SCHOLAR_UTILS, DESCRIPTION_SCHOLAR_UTILS],
 ]);
 
 export async function fetchLanguageColors(): Promise<Record<string, string>> {
