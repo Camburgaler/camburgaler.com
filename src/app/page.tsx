@@ -1,5 +1,6 @@
 import languageColors from "../../language-colors.json";
 
+import ContactForm from "./lib/components/ContactForm";
 import { ALLOWED_API_REPOS } from "./lib/constants";
 import { getRepoLanguages, getRepoMetadata } from "./lib/server/githubApi";
 
@@ -81,6 +82,25 @@ export default async function Home() {
                             languageColors,
                         ),
                     )}
+                    <h2>Elsewhere</h2>
+                    <ul
+                        style={{
+                            display: "flex",
+                            gap: "15px",
+                            listStyle: "none",
+                            padding: 0,
+                        }}
+                    >
+                        <li>
+                            <a href="https://github.com/Camburgaler">GitHub</a>
+                        </li>
+                        <li>
+                            <a href="https://www.linkedin.com/in/cameron-chrobocinski">
+                                LinkedIn
+                            </a>
+                        </li>
+                    </ul>
+                    <ContactForm />
                 </section>
             </main>
         </div>
