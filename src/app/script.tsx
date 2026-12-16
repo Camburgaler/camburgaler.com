@@ -1,4 +1,7 @@
-import { REPO_NAME_LATIN_HYPERCUBE_GENERATOR } from "@camburgaler/latin-hypercube-shared";
+import {
+    GITHUB_USERNAME,
+    REPO_NAME_LATIN_HYPERCUBE_GENERATOR,
+} from "@camburgaler/latin-hypercube-shared";
 import { JSX } from "react";
 import LanguagesDisplay from "./lib/components/LanguagesDisplay";
 import {
@@ -130,70 +133,56 @@ const REPO_NAME_TO_DESCRIPTION: Map<string, JSX.Element> = new Map([
     [REPO_NAME_SCHOLAR_UTILS, DESCRIPTION_SCHOLAR_UTILS],
 ]);
 
-export async function fetchLanguageColors(): Promise<Record<string, string>> {
-    const res = await fetch("/api/language-colors");
-    return res.json();
-}
-
-export async function fetchMetadata(repo: string): Promise<GithubMetadata> {
-    const res = await fetch(`/api/${repo}/metadata`);
-    return res.json();
-}
-
-export async function fetchLanguages(
-    repo: string,
-): Promise<Record<string, number>> {
-    const res = await fetch(`/api/${repo}/languages`);
-    return res.json();
-}
-
 function getAppName(repoName: string) {
     return REPO_NAME_TO_APP_NAME.get(repoName);
 }
 
-function renderRepoTitle(repoMetadata: GithubMetadata, repoName: string) {
-    return repoMetadata ? (
+function renderRepoTitle(repoName: string, repoMetadata?: GithubMetadata) {
+    const appName = getAppName(repoName);
+    return (
         <h3>
-            {repoMetadata.homepage ? (
-                <a href={repoMetadata.homepage}>{getAppName(repoName)}</a>
+            {repoMetadata?.homepage ? (
+                <a href={repoMetadata.homepage}>{appName}</a>
+            ) : repoMetadata ? (
+                appName + " (WIP)"
             ) : (
-                getAppName(repoName) + " (WIP)"
+                appName
             )}{" "}
             (
-            {repoMetadata.private ? (
-                "source is private 🔒"
+            {repoMetadata ? (
+                repoMetadata.private ? (
+                    "source is private 🔒"
+                ) : (
+                    <a href={repoMetadata.html_url}>source</a>
+                )
             ) : (
-                <a href={repoMetadata.html_url}>source</a>
+                <a href={`https://github.com/${GITHUB_USERNAME}/${repoName}`}>
+                    source
+                </a>
             )}
             )
         </h3>
-    ) : (
-        <h3 key={repoName}>{getAppName(repoName)} (loading...)</h3>
     );
 }
 
-function renderRepoDescription(repoMetadata: GithubMetadata) {
-    return repoMetadata && repoMetadata.name ? (
-        REPO_NAME_TO_DESCRIPTION.get(repoMetadata.name)
-    ) : (
-        <p>(description loading...)</p>
-    );
+function renderRepoDescription(repoName: string) {
+    return REPO_NAME_TO_DESCRIPTION.get(repoName) ?? <p>(no description)</p>;
 }
 
 export function renderRepoElements(
     repoName: string,
-    repoMetadata: GithubMetadata,
-    repoLanguages: Record<string, number>,
+    repoMetadata: GithubMetadata | undefined,
+    repoLanguages: Record<string, number> | undefined,
     languageColors: Record<string, string>,
 ) {
     return (
         <div key={repoName}>
-            {renderRepoTitle(repoMetadata, repoName)}
+            {renderRepoTitle(repoName, repoMetadata)}
             <LanguagesDisplay
                 repoLanguages={repoLanguages}
                 languageColors={languageColors}
             />
-            {renderRepoDescription(repoMetadata)}
+            {renderRepoDescription(repoName)}
         </div>
     );
 }

@@ -1,15 +1,8 @@
 import { ALLOWED_API_REPOS } from "@/app/lib/constants";
+import { getRepoMetadata } from "@/app/lib/server/githubApi";
 import { GithubMetadata } from "@/app/lib/types/githubMetadata";
 
-import {
-    GITHUB_METADATA_HOST,
-    GITHUB_METADATA_REPOS_PATH,
-    GITHUB_USERNAME,
-} from "@camburgaler/latin-hypercube-shared";
-
 import { NextRequest, NextResponse } from "next/server";
-
-const GITHUB_CACHE_SECONDS = 3600;
 
 export async function GET(
     req: NextRequest,
@@ -24,28 +17,12 @@ export async function GET(
         );
     }
 
-    const githubMetadataUrl = `${GITHUB_METADATA_HOST}${GITHUB_METADATA_REPOS_PATH}/${GITHUB_USERNAME}/${repo}`;
-
-    const githubMetadataRes = await fetch(githubMetadataUrl, {
-        headers: process.env.GITHUB_PAT
-            ? {
-                  Authorization: `Bearer ${process.env.GITHUB_PAT}`,
-              }
-            : {},
-        next: { revalidate: GITHUB_CACHE_SECONDS },
-    });
-
-    if (!githubMetadataRes.ok) {
+    const result = await getRepoMetadata(repo);
+    if (!result.ok) {
         return NextResponse.json(
-            {
-                error: `GitHub API responded with status ${githubMetadataRes.status}`,
-            },
-            { status: githubMetadataRes.status },
+            { error: `GitHub API responded with status ${result.status}` },
+            { status: result.status },
         );
     }
-
-    const data: GithubMetadata = {
-        ...(await githubMetadataRes.json()),
-    };
-    return NextResponse.json(data);
+    return NextResponse.json(result.data);
 }

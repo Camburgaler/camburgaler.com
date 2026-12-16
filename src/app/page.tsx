@@ -1,34 +1,13 @@
-"use client";
+import languageColors from "../../language-colors.json";
 
-import { REPO_NAME_LATIN_HYPERCUBE_GENERATOR } from "@camburgaler/latin-hypercube-shared";
-import { useEffect, useState } from "react";
-import {
-    REPO_NAME_DARK_SOULS_CHAR_SHEET,
-    REPO_NAME_HALIGTREE,
-    REPO_NAME_SCHOLAR_UI,
-    REPO_NAME_SCHOLAR_UTILS,
-    REPO_NAME_SCOUNDREL,
-    REPO_NAME_UNKLAIM,
-} from "./lib/constants";
-import { GithubMetadata } from "./lib/types/githubMetadata";
-import {
-    fetchLanguageColors,
-    fetchLanguages,
-    fetchMetadata,
-    renderRepoElements,
-} from "./script";
+import { ALLOWED_API_REPOS } from "./lib/constants";
+import { getRepoLanguages, getRepoMetadata } from "./lib/server/githubApi";
 
-const GITHUB_REPOS = [
-    REPO_NAME_DARK_SOULS_CHAR_SHEET,
-    REPO_NAME_SCOUNDREL,
-    REPO_NAME_HALIGTREE,
-    REPO_NAME_LATIN_HYPERCUBE_GENERATOR,
-    REPO_NAME_UNKLAIM,
-    REPO_NAME_SCHOLAR_UI,
-    REPO_NAME_SCHOLAR_UTILS,
-];
+import { renderRepoElements } from "./script";
 
-export default function Home() {
+export const revalidate = 3600;
+
+export default async function Home() {
     const age = Math.floor(
         new Date().getTime() / 1000 / 60 / 60 / 24 / 365 -
             new Date(1999, 0, 9, 0, 0, 0, 0).getTime() /
@@ -38,55 +17,25 @@ export default function Home() {
                 24 /
                 365,
     );
-    const [metadata, setMetadata] = useState<Record<string, GithubMetadata>>(
-        {},
-    );
-    const [repoLanguages, setRepoLanguages] = useState<
-        Record<string, Record<string, number>>
-    >({});
-    const [languageColors, setLanguageColors] = useState<
-        Record<string, string>
-    >({});
 
-    useEffect(() => {
-        async function fetchAll() {
-            const [colors, results] = await Promise.all([
-                fetchLanguageColors(),
-                Promise.all(
-                    GITHUB_REPOS.map(async (repo) => {
-                        try {
-                            const [meta, langs] = await Promise.all([
-                                fetchMetadata(repo),
-                                fetchLanguages(repo),
-                            ]);
-                            return { repo, meta, langs };
-                        } catch (e) {
-                            console.error(
-                                `Failed to fetch data for ${repo}:`,
-                                e,
-                            );
-                            return null;
-                        }
-                    }),
-                ),
+    const repos = await Promise.all(
+        ALLOWED_API_REPOS.map(async (repo) => {
+            const [meta, langs] = await Promise.all([
+                getRepoMetadata(repo),
+                getRepoLanguages(repo),
             ]);
-
-            setLanguageColors(colors);
-
-            const metadata: Record<string, GithubMetadata> = {};
-            const languages: Record<string, Record<string, number>> = {};
-            for (const result of results) {
-                if (result) {
-                    metadata[result.repo] = result.meta;
-                    languages[result.repo] = result.langs;
-                }
-            }
-            setMetadata(metadata);
-            setRepoLanguages(languages);
-        }
-
-        fetchAll();
-    }, []);
+            return {
+                repo,
+                meta: meta.ok ? meta.data : undefined,
+                langs: langs.ok ? langs.data : undefined,
+            };
+        }),
+    );
+    repos.sort(
+        (a, b) =>
+            new Date(b.meta?.updated_at ?? 0).getTime() -
+            new Date(a.meta?.updated_at ?? 0).getTime(),
+    );
 
     return (
         <div className="container">
@@ -124,21 +73,14 @@ export default function Home() {
                         </a>
                     </span>
                     <h2>Projects</h2>
-                    {GITHUB_REPOS.map((repo) =>
+                    {repos.map((r) =>
                         renderRepoElements(
-                            repo,
-                            metadata[repo],
-                            repoLanguages[repo],
+                            r.repo,
+                            r.meta,
+                            r.langs,
                             languageColors,
                         ),
-                    ).sort((a, b) => {
-                        const aMeta = metadata[a.key as string] ?? {};
-                        const bMeta = metadata[b.key as string] ?? {};
-                        return (
-                            new Date(bMeta?.updated_at).getTime() -
-                            new Date(aMeta?.updated_at).getTime()
-                        );
-                    })}
+                    )}
                     <h3>
                         <a href="https://onlinegdb.com/S1gutYEsv">
                             Message Transfer Protocol
