@@ -168,11 +168,22 @@ export function toggleRandom(
 }
 
 export async function fetchLhcJson(args: LhcArgs): Promise<LhcResponse> {
-    const rawCsv = await fetch(LHC_API_URL, {
+    const res = await fetch(LHC_API_URL, {
         method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(args),
+        signal: AbortSignal.timeout(60_000),
     });
-    return await rawCsv.json();
+
+    if (!res.ok) {
+        throw new Error(`LHC API responded with status ${res.status}`);
+    }
+
+    const data = (await res.json()) as Partial<LhcResponse>;
+    if (typeof data.csv !== "string" || typeof data.version !== "string") {
+        throw new Error("LHC API returned an unexpected response shape");
+    }
+    return data as LhcResponse;
 }
 
 export function displayVersion() {
