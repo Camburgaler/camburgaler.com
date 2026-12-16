@@ -2,8 +2,17 @@ import nodemailer from "nodemailer";
 
 import { NextRequest, NextResponse } from "next/server";
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const MAX_NAME_LENGTH = 200;
 const MAX_MESSAGE_LENGTH = 5000;
+
+function isValidEmail(email: string): boolean {
+    if (email.length > 254 || /\s/.test(email)) return false;
+    const at = email.indexOf("@");
+    if (at <= 0 || at !== email.lastIndexOf("@")) return false;
+    const domain = email.slice(at + 1);
+    const dot = domain.lastIndexOf(".");
+    return dot > 0 && dot < domain.length - 1;
+}
 
 export async function POST(req: NextRequest) {
     let body: unknown;
@@ -18,8 +27,9 @@ export async function POST(req: NextRequest) {
     if (
         typeof name !== "string" ||
         !name.trim() ||
+        name.length > MAX_NAME_LENGTH ||
         typeof email !== "string" ||
-        !EMAIL_PATTERN.test(email) ||
+        !isValidEmail(email) ||
         typeof message !== "string" ||
         !message.trim() ||
         message.length > MAX_MESSAGE_LENGTH
@@ -29,6 +39,9 @@ export async function POST(req: NextRequest) {
             { status: 400 },
         );
     }
+
+    // Header-safe: strip CR/LF so user input can't inject extra mail headers
+    const safeName = name.trim().replace(/[\r\n]+/g, " ");
 
     const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, CONTACT_EMAIL } =
         process.env;
@@ -50,11 +63,11 @@ export async function POST(req: NextRequest) {
         await transporter.sendMail({
             from: `"camburgaler.com contact form" <${SMTP_USER}>`,
             to: CONTACT_EMAIL,
-            replyTo: `"${name.trim()}" <${email}>`,
-            subject: `[camburgaler.com] Message from ${name.trim()}`,
+            replyTo: `"${safeName}" <${email}>`,
+            subject: `[camburgaler.com] Message from ${safeName}`,
             text: [
                 "Source: camburgaler.com contact form",
-                `Name: ${name.trim()}`,
+                `Name: ${safeName}`,
                 `Email: ${email}`,
                 "",
                 message.trim(),
