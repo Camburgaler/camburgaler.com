@@ -7,7 +7,7 @@
         "dev": "next dev --turbopack",
         "build": "next build",
         "start": "next build && next start",
-        "lint": "next lint"
+        "lint": "eslint ."
     },
     "dependencies": {
         "@camburgaler/latin-hypercube-shared": "^3",
@@ -24,12 +24,11 @@
         "unified": "^11"
     },
     "devDependencies": {
-        "@eslint/eslintrc": "^3",
         "@types/js-yaml": "^4",
         "@types/node": "^25",
         "@types/react": "^19",
         "@types/react-dom": "^19",
-        "eslint": "^10",
+        "eslint": "^9",
         "eslint-config-next": "16",
         "typescript": "^6"
     }
