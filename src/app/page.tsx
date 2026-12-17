@@ -1,5 +1,7 @@
 import languageColors from "../../language-colors.json";
 
+import Link from "next/link";
+
 import ContactForm from "./lib/components/ContactForm";
 import { ALLOWED_API_REPOS } from "./lib/constants";
 import { getRepoLanguages, getRepoMetadata } from "./lib/server/githubApi";
@@ -42,6 +44,7 @@ export default async function Home() {
         <div className="container">
             <header className="row center">
                 <h1>Cameron Chrobocinski</h1>
+                <Link href="/blog">Blog</Link>
             </header>
             <main className="row center" style={{ flexWrap: "wrap-reverse" }}>
                 <section
