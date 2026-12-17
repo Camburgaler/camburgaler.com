@@ -1,7 +1,7 @@
 "use client";
 
 import { LHC_VERSION, LhcArgs } from "@camburgaler/latin-hypercube-shared";
-import Link from "next/link";
+import Navbar from "../lib/components/Navbar";
 import { JSX, useState } from "react";
 import { LhcScaleInput } from "../lib/components/lhc/LhcScaleInput";
 import { LoadingStatus } from "../lib/components/lhc/LoadingStatus";
@@ -53,9 +53,12 @@ export default function LHC(): JSX.Element {
             <header className="row center">
                 <h1>Latin Hypercube Generator (version {lhcVersionDisplay})</h1>
             </header>
-            <h2>
-                <Link href="/">Home</Link>
-            </h2>
+            <Navbar
+                links={[
+                    { href: "/", label: "Home" },
+                    { href: "/blog", label: "Blog" },
+                ]}
+            />
             <p>
                 What this page does is simple. Here is the sequence of events:
             </p>

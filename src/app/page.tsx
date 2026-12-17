@@ -1,8 +1,7 @@
 import languageColors from "../../language-colors.json";
 
-import Link from "next/link";
-
 import ContactForm from "./lib/components/ContactForm";
+import Navbar from "./lib/components/Navbar";
 import { ALLOWED_API_REPOS } from "./lib/constants";
 import { getRepoLanguages, getRepoMetadata } from "./lib/server/githubApi";
 
@@ -44,8 +43,13 @@ export default async function Home() {
         <div className="container">
             <header className="row center">
                 <h1>Cameron Chrobocinski</h1>
-                <Link href="/blog">Blog</Link>
             </header>
+            <Navbar
+                links={[
+                    { href: "/", label: "Home" },
+                    { href: "/blog", label: "Blog" },
+                ]}
+            />
             <main className="row center" style={{ flexWrap: "wrap-reverse" }}>
                 <section
                     className="column"

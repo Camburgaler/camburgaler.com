@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import Navbar from "../../lib/components/Navbar";
 import MarkdownRenderer from "../../lib/components/MarkdownRenderer";
 import { getPost, getPostSlugs } from "../../lib/server/blog";
 
 export const revalidate = 3600;
+
+const NAV_LINKS = [
+    { href: "/", label: "Home" },
+    { href: "/blog", label: "Blog" },
+];
 
 export async function generateStaticParams() {
     const slugs = await getPostSlugs();
@@ -39,8 +44,8 @@ export default async function BlogPost({
         <div className="container">
             <header className="row center">
                 <h1>{post.meta.title}</h1>
-                <Link href="/blog">Blog</Link>
             </header>
+            <Navbar links={NAV_LINKS} />
             <main className="row center">
                 <section
                     className="column"
@@ -48,9 +53,6 @@ export default async function BlogPost({
                 >
                     <p style={{ margin: 0 }}>{post.meta.date}</p>
                     <MarkdownRenderer content={post.content} />
-                    <h2>
-                        <Link href="/blog">All posts</Link>
-                    </h2>
                 </section>
             </main>
         </div>
