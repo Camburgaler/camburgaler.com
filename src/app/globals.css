@@ -110,8 +110,10 @@ button {
     font-size: 1rem;
 }
 
-input {
-    color: #02120b;
+input,
+textarea {
+    background-color: var(--font-color);
+    color: var(--font-inverted);
 }
 
 .column {
@@ -126,13 +128,13 @@ input {
 
 .center {
     justify-content: center;
-    gap: 5px;
+    gap: 1rem;
 }
 
 .separate {
     justify-content: space-between;
     align-content: space-between;
-    gap: 5px;
+    gap: 1rem;
 }
 
 .wrap {

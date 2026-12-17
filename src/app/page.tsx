@@ -1,5 +1,6 @@
 import languageColors from "../../language-colors.json";
 
+import ContactForm from "./lib/components/ContactForm";
 import { ALLOWED_API_REPOS } from "./lib/constants";
 import { getRepoLanguages, getRepoMetadata } from "./lib/server/githubApi";
 
@@ -60,18 +61,22 @@ export default async function Home() {
                         work on personal coding projects, play video games, and
                         play Tabletop Roleplaying Games (e.g. Dungeons &
                         Dragons). I learn best through examples and hands-on
-                        experience. If you&apos;d like to chat, please email me.
+                        experience. If you&apos;d like to chat, send me a
+                        message via the button below.
                     </p>
-                    <span
-                        style={{
-                            justifyContent: "center",
-                            display: "flex",
-                        }}
-                    >
-                        <a href="mailto:cameronchrobo@gmail.com">
-                            cameronchrobo@gmail.com
-                        </a>
-                    </span>
+                    <div className="column" style={{ gap: "10px" }}>
+                        <div
+                            className="row separate"
+                            style={{ alignItems: "baseline" }}
+                        >
+                            <h2 style={{ padding: 0 }}>Elsewhere:</h2>
+                            <a href="https://github.com/Camburgaler">GitHub</a>
+                            <a href="https://www.linkedin.com/in/cameron-chrobocinski">
+                                LinkedIn
+                            </a>
+                            <ContactForm />
+                        </div>
+                    </div>
                     <h2>Projects</h2>
                     {repos.map((r) =>
                         renderRepoElements(
