@@ -5,13 +5,13 @@ description: "Starting a biweekly developer blog."
 tags: []
 ---
 
-As we approach the new year, I look forward to the resolutions I will make to better myself. I contemplate the things I want for my family. And so, here I am, starting a developer blog. One of my resolutions is to post here at least biweekly (that is, every two weeks; distinct from _semiweekly_, which would be twice a week).
+As we approach the new year, I look forward to the resolutions I will make to better myself. I contemplate the things I want for my family. And so, here I am, starting a developer blog. One of my resolutions is to post here at least biweekly.
 
 ## What to expect
 
-In these blog posts, I intend to recap what I have worked on recently as a hobbyist software developer, share insights into my habits and things I have learned as a gainfully-employed software developer, and occasionally ramble about things that are otherwise on my mind. That's what blogs are for, right? If you have questions about any of the things I discuss, I would encourage you to reach out to me using the form on this site's [home page](https://camburgaler.com)!
+In these blog posts, I intend to recap what I have worked on recently as a hobbyist software developer, share insights into my habits and things I have learned as a _gainfully-employed_ software developer, and occasionally ramble about things that are otherwise on my mind. That's what blogs are for, right? If you have questions about any of the things I discuss, I would encourage you to reach out to me using the form on this site's [home page](https://camburgaler.com)!
 
-The first posts will likely by analyses of my existing body of work, most of which can be viewed in detail through the links on the home page. After that, I'll try stay up to date on what changes I make going forward. At times, you may find me a grumbling pedant, but that is part of the charm (I hope).
+The first posts will likely be analyses of my existing body of work, most of which can be viewed in detail through the links on the home page. After that, I'll try stay up to date on what changes I make going forward. At times, you may find me a grumbling pedant, but that is part of the charm (I hope).
 
 ## On a personal note
 
