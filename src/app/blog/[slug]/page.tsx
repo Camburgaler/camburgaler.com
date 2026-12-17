@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import Navbar from "../../lib/components/Navbar";
 import MarkdownRenderer from "../../lib/components/MarkdownRenderer";
+import Navbar from "../../lib/components/Navbar";
 import { getPost, getPostSlugs } from "../../lib/server/blog";
 
 export const revalidate = 3600;
