@@ -19,8 +19,9 @@ Other scripts: `npm run build`, `npm start`, `npm run lint`.
 ## Environment variables
 
 - `GITHUB_PAT` (optional) — a GitHub token used server-side by the `/api/[repo]/*` routes to raise rate limits and read private repos. Never exposed to the client.
-- `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` — SMTP credentials used by the `/api/contact` route to deliver contact-form emails (e.g. Gmail: host `smtp.gmail.com`, port `587`, and an app password as `SMTP_PASS`).
-- `CONTACT_EMAIL` — the mailbox that contact-form emails are delivered to.
+- `RESEND_API_KEY` — API key from [Resend](https://resend.com), used server-side by the `/api/contact` route to deliver contact-form emails.
+- `CONTACT_FROM` — verified sender address on your domain, e.g. `contact@camburgaler.com` (the domain must be verified in Resend, see the Resend dashboard).
+- `CONTACT_EMAIL` — the mailbox that contact-form emails are delivered to (e.g. your `@camburgaler.com` address; received via the domain's MX).
 
 ## Credits
 

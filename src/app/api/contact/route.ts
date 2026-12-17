@@ -1,9 +1,9 @@
-import nodemailer from "nodemailer";
-
 import { NextRequest, NextResponse } from "next/server";
 
 const MAX_NAME_LENGTH = 200;
 const MAX_MESSAGE_LENGTH = 5000;
+
+const RESEND_API_URL = "https://api.resend.com/emails";
 
 function isValidEmail(email: string): boolean {
     if (email.length > 254 || /\s/.test(email)) return false;
@@ -43,36 +43,40 @@ export async function POST(req: NextRequest) {
     // Header-safe: strip CR/LF so user input can't inject extra mail headers
     const safeName = name.trim().replace(/[\r\n]+/g, " ");
 
-    const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, CONTACT_EMAIL } =
-        process.env;
-    if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS || !CONTACT_EMAIL) {
+    const { RESEND_API_KEY, CONTACT_FROM, CONTACT_EMAIL } = process.env;
+    if (!RESEND_API_KEY || !CONTACT_FROM || !CONTACT_EMAIL) {
         return NextResponse.json(
             { error: "Email is not configured on the server" },
             { status: 503 },
         );
     }
 
-    const transporter = nodemailer.createTransport({
-        host: SMTP_HOST,
-        port: Number(SMTP_PORT ?? 587),
-        secure: Number(SMTP_PORT ?? 587) === 465,
-        auth: { user: SMTP_USER, pass: SMTP_PASS },
-    });
-
     try {
-        await transporter.sendMail({
-            from: `"camburgaler.com contact form" <${SMTP_USER}>`,
-            to: CONTACT_EMAIL,
-            replyTo: `"${safeName}" <${email}>`,
-            subject: `[camburgaler.com] Message from ${safeName}`,
-            text: [
-                "Source: camburgaler.com contact form",
-                `Name: ${safeName}`,
-                `Email: ${email}`,
-                "",
-                message.trim(),
-            ].join("\n"),
+        const res = await fetch(RESEND_API_URL, {
+            method: "POST",
+            headers: {
+                Authorization: `Bearer ${RESEND_API_KEY}`,
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+                from: `camburgaler.com contact form <${CONTACT_FROM}>`,
+                to: CONTACT_EMAIL,
+                reply_to: email,
+                subject: `[camburgaler.com] Message from ${safeName}`,
+                text: [
+                    "Source: camburgaler.com contact form",
+                    `Name: ${safeName}`,
+                    `Email: ${email}`,
+                    "",
+                    message.trim(),
+                ].join("\n"),
+            }),
         });
+        if (!res.ok) {
+            const errBody = await res.json().catch(() => ({}));
+            console.error("Resend API error:", res.status, errBody);
+            throw new Error(`Resend API responded with status ${res.status}`);
+        }
     } catch (e) {
         console.error("Failed to send contact email:", e);
         return NextResponse.json(
