@@ -266,25 +266,48 @@ textarea {
     box-sizing: border-box;
 }
 
-/* Loading spinner (e.g. /lhc while awaiting the API) */
-.spinner {
+/* Cycling loading status (e.g. /lhc while awaiting the API) */
+.loading-message {
     display: inline-block;
-    width: 1.25rem;
-    height: 1.25rem;
-    border: 3px solid var(--font-color);
-    border-top-color: var(--link-color);
-    border-radius: 50%;
-    animation: spin 0.8s linear infinite;
+    animation: fade-slide-in 0.35s ease;
 }
 
-@keyframes spin {
+@keyframes fade-slide-in {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
     to {
-        transform: rotate(360deg);
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animated-ellipsis::after {
+    content: "...";
+    animation: ellipsis 1.2s steps(1, end) infinite;
+}
+
+@keyframes ellipsis {
+    0% {
+        content: "";
+    }
+    25% {
+        content: ".";
+    }
+    50% {
+        content: "..";
+    }
+    75% {
+        content: "…";
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .spinner {
+    .loading-message {
+        animation: none;
+    }
+    .animated-ellipsis::after {
         animation: none;
     }
 }
