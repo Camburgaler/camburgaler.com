@@ -444,7 +444,17 @@ export default function LHC(): JSX.Element {
                 </section>
                 <section>
                     {reqSubmitted && (
-                        <p>Request submitted. Awaiting Response...</p>
+                        <div
+                            className="row center"
+                            style={{ gap: "10px" }}
+                            role="status"
+                            aria-live="polite"
+                        >
+                            <span className="spinner" aria-hidden="true" />
+                            <p style={{ margin: 0 }}>
+                                Request submitted. Awaiting response...
+                            </p>
+                        </div>
                     )}
                     {reqError && <p role="alert">Request failed: {reqError}</p>}
                     {lhcOutput.length > 1 && (
