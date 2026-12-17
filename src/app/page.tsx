@@ -61,8 +61,8 @@ export default async function Home() {
                         work on personal coding projects, play video games, and
                         play Tabletop Roleplaying Games (e.g. Dungeons &
                         Dragons). I learn best through examples and hands-on
-                        experience. If you&apos;d like to chat, send me a message
-                        via the form below.
+                        experience. If you&apos;d like to chat, send me a
+                        message via the button below.
                     </p>
                     <div className="column" style={{ gap: "10px" }}>
                         <div
@@ -74,8 +74,8 @@ export default async function Home() {
                             <a href="https://www.linkedin.com/in/cameron-chrobocinski">
                                 LinkedIn
                             </a>
+                            <ContactForm />
                         </div>
-                        <ContactForm />
                     </div>
                     <h2>Projects</h2>
                     {repos.map((r) =>

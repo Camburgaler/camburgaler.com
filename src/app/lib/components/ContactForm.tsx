@@ -99,7 +99,9 @@ export default function ContactForm() {
                 </button>
             </span>
             {status === "sent" && (
-                <p role="status">Message sent — thank you! I&apos;ll get back to you.</p>
+                <p role="status">
+                    Message sent — thank you! I&apos;ll get back to you.
+                </p>
             )}
             {status === "error" && <p role="alert">Failed: {error}</p>}
         </form>
