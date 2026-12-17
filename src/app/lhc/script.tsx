@@ -167,7 +167,11 @@ export function toggleRandom(
     }
 }
 
-export async function fetchLhcJson(args: LhcArgs): Promise<LhcResponse> {
+function sleep(ms: number): Promise<void> {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function doFetchLhcJson(args: LhcArgs): Promise<LhcResponse> {
     const res = await fetch(LHC_API_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -184,6 +188,21 @@ export async function fetchLhcJson(args: LhcArgs): Promise<LhcResponse> {
         throw new Error("LHC API returned an unexpected response shape");
     }
     return data as LhcResponse;
+}
+
+export async function fetchLhcJson(args: LhcArgs): Promise<LhcResponse> {
+    // Test-only knob: NEXT_PUBLIC_LHC_TEST_DELAY_MS makes the UI wait this long
+    // (in parallel with the real request) so the loading interstitial can be
+    // exercised without waiting on a cold API. Unset/0 in production.
+    const testDelayMs = Number(process.env.NEXT_PUBLIC_LHC_TEST_DELAY_MS ?? 0);
+    if (testDelayMs > 0) {
+        const [data] = await Promise.all([
+            doFetchLhcJson(args),
+            sleep(testDelayMs),
+        ]);
+        return data;
+    }
+    return doFetchLhcJson(args);
 }
 
 export function displayVersion() {

@@ -4,6 +4,7 @@ import { LHC_VERSION, LhcArgs } from "@camburgaler/latin-hypercube-shared";
 import Link from "next/link";
 import { JSX, useState } from "react";
 import { LhcScaleInput } from "../lib/components/lhc/LhcScaleInput";
+import { LoadingStatus } from "../lib/components/lhc/LoadingStatus";
 import { VirtualizedResults } from "../lib/components/lhc/VirtualizedResults";
 import { LhcResponse } from "../lib/types/lhcResponse";
 import {
@@ -443,9 +444,7 @@ export default function LHC(): JSX.Element {
                     )}
                 </section>
                 <section>
-                    {reqSubmitted && (
-                        <p>Request submitted. Awaiting Response...</p>
-                    )}
+                    {reqSubmitted && <LoadingStatus />}
                     {reqError && <p role="alert">Request failed: {reqError}</p>}
                     {lhcOutput.length > 1 && (
                         <VirtualizedResults rows={lhcOutput} />
