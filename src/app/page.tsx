@@ -57,8 +57,8 @@ export default async function Home() {
                 >
                     <h2>About Me</h2>
                     <p>
-                        Hello! My name is Cameron Chrobocinski and I am a junior
-                        software engineer at USAA. I grew up in Corpus Christi,
+                        Hello! My name is Cameron Chrobocinski and I am a software
+                        engineer at USAA. I grew up in Corpus Christi,
                         Texas and graduated from Texas A&M University - Corpus
                         Christi with a Bachelor of Science in Computer Science.
                         I currently live in Bryan, Texas. I am {age + " "}years
