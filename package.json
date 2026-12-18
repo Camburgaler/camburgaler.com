@@ -6,7 +6,7 @@
         "upgrade": "rm -rf node_modules package-lock.json && npm install",
         "dev": "next dev --turbopack",
         "build": "next build",
-        "start": "next build && next start",
+        "start": "next start",
         "lint": "eslint .",
         "lint:content": "cspell lint --no-progress \"src/content/blog/**/*.md\" && markdownlint-cli2 \"src/content/blog/**/*.md\""
     },
