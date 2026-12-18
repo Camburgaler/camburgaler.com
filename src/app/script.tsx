@@ -85,7 +85,7 @@ const DESCRIPTION_UNKLAIM = (
     <p>
         This is the official website for the nu-metal band UNꓘLAIM. It was
         written in TypeScript. The website dynamically loads media from a
-        CloudFlare R2 bucket and is formatted for use on desktop or mobile. This
+        Cloudflare R2 bucket and is formatted for use on desktop or mobile. This
         website is updated frequently, as the band is growing and evolving their
         identity all the time.
     </p>
