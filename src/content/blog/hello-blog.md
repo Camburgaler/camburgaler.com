@@ -25,7 +25,7 @@ I've been watching lots of Star Trek lately. My philosophy on series with severa
 
 ![The Animated Series](https://images.prismic.io/star-trek-untold/d74e356a-6271-4721-9d9d-af12c8a9eca9_TAS_HeaderALT.png?auto=compress%2Cformat&width=600)
 
-I had no idea what TAS had in store, but it seemed like it would be “Scooby-Doo but in space”, judging from the Hanna-Barbera-inspired art style. I am pleasantly surprised to find that that is not the case. The score appears to be more present compared to TOS, and the art is suitably detailed and striking for the alien settings. Though I am thoroughly enjoying myself, I hesitate to call myself a Trekkie just yet. I feel as though one must earn that title, and I have yet to, er, trek through enough the franchise, I think.
+I had no idea what TAS had in store, but it seemed like it would be “Scooby-Doo but in space”, judging from the Hanna-Barbera-inspired art style. I am pleasantly surprised to find that that is not the case. The score appears to be more present compared to TOS, and the art is suitably detailed and striking for the alien settings. Though I am thoroughly enjoying myself, I hesitate to call myself a Trekkie just yet. I feel as though one must earn that title, and I have yet to, er, trek through enough of the franchise, I think.
 
 Thanks for reading, and stay tuned for the next post! Merry Christmas!
 
