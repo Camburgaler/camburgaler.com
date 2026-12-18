@@ -1,6 +1,8 @@
 "use client";
 
 import { LHC_VERSION, LhcArgs } from "@camburgaler/latin-hypercube-shared";
+import Link from "next/link";
+
 import Navbar from "../lib/components/Navbar";
 import { JSX, useState } from "react";
 import { LhcScaleInput } from "../lib/components/lhc/LhcScaleInput";
@@ -459,9 +461,7 @@ export default function LHC(): JSX.Element {
                         display: "flex",
                     }}
                 >
-                    <a href="mailto:cameronchrobo@gmail.com">
-                        cameronchrobo@gmail.com
-                    </a>
+                    <Link href="/">Contact me</Link>
                 </span>
             </main>
         </div>
