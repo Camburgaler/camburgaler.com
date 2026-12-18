@@ -23,7 +23,7 @@ The first posts will likely be analyses of my existing body of work, most of whi
 
 I've been watching lots of Star Trek lately. My philosophy on series with several disparate entries—be they television, movies, video games, books, etc.—is that one must consume them **in release order**. Oftentimes, I see espoused some foolish notion of in-universe chronological order, or some other nonsense. While this may be entertaining to the individual that is already familiar with the franchise, a neophyte must progress through the content in the manner in which it was created. And so, I have just wrapped up my first viewing of The Original Series, and I am starting on The Animated Series.
 
-![The Animated Series](https://images.prismic.io/star-trek-untold/d74e356a-6271-4721-9d9d-af12c8a9eca9_TAS_HeaderALT.png?auto=compress%2Cformat&width=600)
+![The Animated Series](/blog/tas-header.jpg)
 
 I had no idea what TAS had in store, but it seemed like it would be “Scooby-Doo but in space”, judging from the Hanna-Barbera-inspired art style. I am pleasantly surprised to find that that is not the case. The score appears to be more present compared to TOS, and the art is suitably detailed and striking for the alien settings. Though I am thoroughly enjoying myself, I hesitate to call myself a Trekkie just yet. I feel as though one must earn that title, and I have yet to, er, trek through enough of the franchise, I think.
 
