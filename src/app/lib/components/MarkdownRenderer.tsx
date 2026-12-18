@@ -5,5 +5,5 @@ type Props = {
 };
 
 export default function MarkdownRenderer({ content }: Props) {
-    return <div>{markdownToJsx(content)}</div>;
+    return <div className="markdown">{markdownToJsx(content)}</div>;
 }

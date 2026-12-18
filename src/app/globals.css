@@ -311,3 +311,10 @@ textarea {
         animation: none;
     }
 }
+
+.markdown img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 1rem auto;
+}
