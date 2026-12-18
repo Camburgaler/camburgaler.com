@@ -14,7 +14,10 @@ const NAV_LINKS = [
 
 export async function generateStaticParams() {
     const slugs = await getPostSlugs();
-    return slugs.map((slug) => ({ slug }));
+    const posts = await Promise.all(slugs.map((slug) => getPost(slug)));
+    return posts
+        .filter((p): p is NonNullable<typeof p> => p != null)
+        .map((p) => ({ slug: p.meta.slug }));
 }
 
 export async function generateMetadata({

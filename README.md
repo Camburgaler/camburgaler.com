@@ -6,7 +6,7 @@ The source for [camburgaler.com](https://camburgaler.com), built with [Next.js](
 
 - `/` — about me, plus a live list of my GitHub projects. Repo metadata and language breakdowns are proxied through local API routes (`/api/[repo]/metadata`, `/api/[repo]/languages`), which only allowlist the repos shown on the homepage.
 - `/lhc` — interactive demo of the CLI Latin Hypercube Point Sampler, backed by an API hosted on [Render](https://render.com).
-- `/blog` — blog index, with posts as markdown files in `src/content/blog/` (frontmatter: title, date, description, tags), prerendered per post at `/blog/<slug>`, plus an RSS feed at `/blog/rss.xml`.
+- `/blog` — blog index, with posts as markdown files in `src/content/blog/` (frontmatter: title, date, description, tags, optional `draft: true` to keep a post unpublished), prerendered per post at `/blog/<slug>`, plus an RSS feed at `/blog/rss.xml`. Blog content is spell-checked (cspell) and markdown-linted (markdownlint-cli2) in CI via `npm run lint:content` — see `cspell.json` for the project word list.
 
 ## Development
 

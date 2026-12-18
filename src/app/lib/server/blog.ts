@@ -9,6 +9,7 @@ export type PostMeta = {
     date: string;
     description: string;
     tags?: string[];
+    draft?: boolean;
 };
 
 const CONTENT_DIR = path.join(process.cwd(), "src", "content", "blog");
@@ -31,6 +32,8 @@ export async function getPost(
         const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
         if (!match) return null;
         const meta = yaml.load(match[1]) as Omit<PostMeta, "slug">;
+        // Drafts are invisible: no index/RSS entry, no prerendered page (404)
+        if (meta.draft) return null;
         return { meta: { ...meta, slug }, content: match[2] };
     } catch {
         return null;

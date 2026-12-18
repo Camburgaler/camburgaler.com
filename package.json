@@ -7,7 +7,8 @@
         "dev": "next dev --turbopack",
         "build": "next build",
         "start": "next build && next start",
-        "lint": "eslint ."
+        "lint": "eslint .",
+        "lint:content": "cspell lint --no-progress \"src/content/blog/**/*.md\" && markdownlint-cli2 \"src/content/blog/**/*.md\""
     },
     "dependencies": {
         "@camburgaler/latin-hypercube-shared": "^3",
@@ -28,8 +29,10 @@
         "@types/node": "^25",
         "@types/react": "^19",
         "@types/react-dom": "^19",
+        "cspell": "^9.8.0",
         "eslint": "^9",
         "eslint-config-next": "16",
+        "markdownlint-cli2": "^0.25.0",
         "typescript": "^6"
     }
 }
