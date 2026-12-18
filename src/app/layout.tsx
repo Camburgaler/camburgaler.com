@@ -4,11 +4,11 @@ import "./globals.css";
 export const metadata: Metadata = {
     title: "Cameron Chrobocinski",
     description:
-        "Personal website of Cameron Chrobocinski, a junior software engineer at USAA living in Bryan, Texas. Projects and contact info.",
+        "Personal website of Cameron Chrobocinski, a software engineer at USAA living in Bryan, Texas. Projects and contact info.",
     openGraph: {
         title: "Cameron Chrobocinski",
         description:
-            "Personal website of Cameron Chrobocinski, a junior software engineer at USAA living in Bryan, Texas.",
+            "Personal website of Cameron Chrobocinski, a software engineer at USAA living in Bryan, Texas.",
         url: "https://camburgaler.com",
         siteName: "camburgaler.com",
         type: "website",
