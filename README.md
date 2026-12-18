@@ -26,4 +26,4 @@ Other scripts: `npm run build`, `npm start`, `npm run lint`.
 
 ## Credits
 
-- Icon: pngtree
+- Icon: original SVG (terminal prompt), `src/app/icon.svg` — no attribution required
