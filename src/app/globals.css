@@ -1,3 +1,12 @@
+/* Default (dark) theme; the media queries below override per preference */
+:root {
+    --primary: #280a0e;
+    --secondary: #274e13;
+    --font-color: #e6d1d4;
+    --font-inverted: #02120b;
+    --link-color: goldenrod;
+}
+
 @media (prefers-color-scheme: light) {
     :root {
         --primary: #d9cccc;
