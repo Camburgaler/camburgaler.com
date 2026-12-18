@@ -73,12 +73,12 @@ export default function LHC(): JSX.Element {
                 <li>The user clicks the &quot;Submit&quot; button.</li>
                 <li>This page sends a request to the LHC API.</li>
                 <li>
-                    The LHC API uses the Github Metadata API to find the latest
+                    The LHC API uses the GitHub Metadata API to find the latest
                     version of the v{LHC_VERSION} LHC sampler executable.
                 </li>
                 <li>
                     The LHC API downloads the LHC sampler executable from
-                    Github.
+                    GitHub.
                 </li>
                 <li>
                     The LHC API runs the LHC sampler executable, using the
@@ -104,14 +104,14 @@ export default function LHC(): JSX.Element {
                 back to the Home page (using the &quot;Home&quot; link above),
                 click the &quot;source&quot; link in the CLI Latin Hypercube
                 Point Sampler heading, and download the latest version of the
-                executable from Github for use on your own machine! The Github
+                executable from GitHub for use on your own machine! The GitHub
                 repo includes documentation for the arguments that the tool will
                 accept.
             </p>
             <p>
                 However, you might be asking yourself: What is the point of this
                 tool? What is a &quot;hypercube&quot;? Why is it latin? All
-                adequate questions.
+                fair questions.
             </p>
             <p>
                 To begin with, consider the following: You are a statistician
@@ -139,9 +139,8 @@ export default function LHC(): JSX.Element {
                 If that explanation is not clear enough, simply click
                 &quot;Submit&quot; below. This webpage will proceed with the
                 default parameters, and you will see 1000 five-dimensional
-                points sampled. Alternatively, my email is displayed at the
-                bottom of the page. If you have any questions or comments,
-                please reach out to me!
+                points sampled. If you have any questions or comments, the
+                contact form on the Home page is the best way to reach me.
             </p>
             <p>- Cameron Chrobocinski</p>
             <hr />
